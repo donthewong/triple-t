@@ -1,0 +1,15 @@
+[
+  {
+    "id": "P-CUSTOM.01",
+    "type_prefix": "P",
+    "text": "the electron storage ring shall limit the integrated beam-orbit drift to under 50 um over a physics fill.",
+    "wbs": "",
+    "status": "Proposed (custom)",
+    "doc_refs": [],
+    "tbd": false,
+    "parent_hint": "G-GBL-BEAMPOL.04",
+    "source": "custom (user-authored)",
+    "last_updated": "",
+    "data_quality_flags": []
+  }
+]

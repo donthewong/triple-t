@@ -1,0 +1,306 @@
+[
+  {
+    "id": "G-GBL-BEAMPOL.04",
+    "type_prefix": "G",
+    "text": "The injector and storage rings shall deliver sufficiently high beam polarization to the experiments.",
+    "wbs": "6.01",
+    "status": "In Process",
+    "doc_refs": [
+      "EIC-SEG-RSI-005"
+    ],
+    "tbd": false,
+    "parent_hint": "MG-POL",
+    "source": "EIC Requirements DB (golden)",
+    "last_updated": "",
+    "data_quality_flags": [
+      "vague_language"
+    ]
+  },
+  {
+    "id": "G-GBL-LUMI.01",
+    "type_prefix": "G",
+    "text": "The collider shall provide a peak luminosity in the range 1e33 to 1e34 cm^-2 s^-1.",
+    "wbs": "6.02",
+    "status": "Approved",
+    "doc_refs": [
+      "EIC-SEG-RSI-005"
+    ],
+    "tbd": false,
+    "parent_hint": "MG-LUMI",
+    "source": "EIC Requirements DB (golden)",
+    "last_updated": "",
+    "data_quality_flags": []
+  },
+  {
+    "id": "G-GBL-ECM.01",
+    "type_prefix": "G",
+    "text": "The facility shall provide a center-of-mass energy range as specified in the Master Parameter Table.",
+    "wbs": "6.02",
+    "status": "In Process",
+    "doc_refs": [
+      "Master Parameter Table"
+    ],
+    "tbd": false,
+    "parent_hint": "MG-ECM",
+    "source": "EIC Requirements DB (golden)",
+    "last_updated": "",
+    "data_quality_flags": [
+      "external_reference"
+    ]
+  },
+  {
+    "id": "G-GBL-BACKGRDS.01",
+    "type_prefix": "G",
+    "text": "Detector backgrounds shall be kept to a very low level at the interaction region.",
+    "wbs": "6.03",
+    "status": "In Process",
+    "doc_refs": [],
+    "tbd": false,
+    "parent_hint": "MG-ACCEPT",
+    "source": "EIC Requirements DB (golden)",
+    "last_updated": "",
+    "data_quality_flags": [
+      "vague_language"
+    ]
+  },
+  {
+    "id": "G-GBL-IR.01",
+    "type_prefix": "G",
+    "text": "The far-forward and far-backward detectors must be integrated with the accelerator components of the interaction region.",
+    "wbs": "6.03",
+    "status": "In Process",
+    "doc_refs": [],
+    "tbd": false,
+    "parent_hint": "MG-ACCEPT",
+    "source": "EIC Requirements DB (golden)",
+    "last_updated": "",
+    "data_quality_flags": []
+  },
+  {
+    "id": "G-GBL-TECH.01",
+    "type_prefix": "G",
+    "text": "The design shall use existing and proven technology wherever possible to minimize cost and schedule risk.",
+    "wbs": "6.00",
+    "status": "Approved",
+    "doc_refs": [],
+    "tbd": false,
+    "parent_hint": "",
+    "source": "EIC Requirements DB (golden)",
+    "last_updated": "",
+    "data_quality_flags": [
+      "vague_language"
+    ]
+  },
+  {
+    "id": "G-GBL-RELIAB.01",
+    "type_prefix": "G",
+    "text": "The facility shall achieve an operational reliability of at least 80%.",
+    "wbs": "6.00",
+    "status": "In Process",
+    "doc_refs": [],
+    "tbd": false,
+    "parent_hint": "",
+    "source": "EIC Requirements DB (golden)",
+    "last_updated": "",
+    "data_quality_flags": []
+  },
+  {
+    "id": "F-EIS-GUN.01",
+    "type_prefix": "F",
+    "text": "The polarized electron source shall use a laser-driven photocathode gun to generate spin-polarized electron bunches.",
+    "wbs": "6.01.02",
+    "status": "Approved",
+    "doc_refs": [],
+    "tbd": false,
+    "parent_hint": "G-GBL-BEAMPOL.04",
+    "source": "EIC Requirements DB (golden)",
+    "last_updated": "",
+    "data_quality_flags": []
+  },
+  {
+    "id": "F-ESR-MAG.05",
+    "type_prefix": "F",
+    "text": "The electron storage ring magnets shall constrain the external fringe field at the interaction region.",
+    "wbs": "6.04.03",
+    "status": "In Process",
+    "doc_refs": [],
+    "tbd": false,
+    "parent_hint": "G-GBL-IR.01",
+    "source": "EIC Requirements DB (golden)",
+    "last_updated": "",
+    "data_quality_flags": []
+  },
+  {
+    "id": "P-ESR-MAG-TD:273.01.01",
+    "type_prefix": "P",
+    "text": "The magnet external fringe field shall not exceed 10 Gauss at a radial distance greater than 900 mm from the beam axis.",
+    "wbs": "6.04.03",
+    "status": "In Process",
+    "doc_refs": [
+      "EIC-SEG-RSI-012"
+    ],
+    "tbd": false,
+    "parent_hint": "F-ESR-MAG.05",
+    "source": "EIC Requirements DB (golden)",
+    "last_updated": "",
+    "data_quality_flags": []
+  },
+  {
+    "id": "P-ESR-MAG-TD:273.01.02",
+    "type_prefix": "P",
+    "text": "The magnet external fringe field shall not exceed 10 Gauss at a radial distance greater than 900 mm from the beam axis.",
+    "wbs": "6.04.03",
+    "status": "In Process",
+    "doc_refs": [],
+    "tbd": false,
+    "parent_hint": "F-ESR-MAG.05",
+    "source": "EIC Requirements DB (golden)",
+    "last_updated": "",
+    "data_quality_flags": [
+      "duplicate"
+    ]
+  },
+  {
+    "id": "P-ESR-MAG-TD:288.01.01",
+    "type_prefix": "P",
+    "text": "The magnet shall be designed to specifically constrain the external fringe field Y (Yes or No).",
+    "wbs": "6.04.03",
+    "status": "In Process",
+    "doc_refs": [],
+    "tbd": true,
+    "parent_hint": "F-ESR-MAG.05",
+    "source": "EIC Requirements DB (golden)",
+    "last_updated": "",
+    "data_quality_flags": [
+      "tbd",
+      "unfilled_template"
+    ]
+  },
+  {
+    "id": "P-ESR-MAG-TD:300.01.01",
+    "type_prefix": "P",
+    "text": "The crequirment for the interaction-region quadrupole gradient shall be met to within the stated tolerance.",
+    "wbs": "6.04.03",
+    "status": "Draft",
+    "doc_refs": [],
+    "tbd": false,
+    "parent_hint": "F-ESR-MAG.05",
+    "source": "EIC Requirements DB (golden)",
+    "last_updated": "",
+    "data_quality_flags": [
+      "typo",
+      "vague_language"
+    ]
+  },
+  {
+    "id": "P-ESR-VAC-TD:101.01.01",
+    "type_prefix": "P",
+    "text": "The storage-ring vacuum system shall maintain a pressure low enough to keep beam-gas backgrounds acceptable.",
+    "wbs": "6.04.05",
+    "status": "In Process",
+    "doc_refs": [],
+    "tbd": false,
+    "parent_hint": "G-GBL-BACKGRDS.01",
+    "source": "EIC Requirements DB (golden)",
+    "last_updated": "",
+    "data_quality_flags": [
+      "vague_language"
+    ]
+  },
+  {
+    "id": "P-ESR-RF-TD:210.01.01",
+    "type_prefix": "P",
+    "text": "The RF system shall provide adequate accelerating voltage as specified in the Master Parameter Table.",
+    "wbs": "6.04.07",
+    "status": "Draft",
+    "doc_refs": [
+      "Master Parameter Table"
+    ],
+    "tbd": false,
+    "parent_hint": "G-GBL-ECMM.01",
+    "source": "EIC Requirements DB (golden)",
+    "last_updated": "",
+    "data_quality_flags": [
+      "external_reference",
+      "vague_language"
+    ]
+  },
+  {
+    "id": "P-HSR-POL-TD:045.01.01",
+    "type_prefix": "P",
+    "text": "The hadron storage ring shall preserve hadron beam polarization above the 70% threshold using Siberian snakes.",
+    "wbs": "6.05.02",
+    "status": "In Process",
+    "doc_refs": [],
+    "tbd": false,
+    "parent_hint": "G-GBL-BEAMPOL.04",
+    "source": "EIC Requirements DB (golden)",
+    "last_updated": "",
+    "data_quality_flags": []
+  },
+  {
+    "id": "P-ESR-DIAG-TD:500.01.01",
+    "type_prefix": "P",
+    "text": "Beam-position monitors shall provide turn-by-turn position data with micron-level resolution.",
+    "wbs": "6.04.09",
+    "status": "In Process",
+    "doc_refs": [],
+    "tbd": false,
+    "parent_hint": "",
+    "source": "EIC Requirements DB (golden)",
+    "last_updated": "",
+    "data_quality_flags": []
+  },
+  {
+    "id": "IF-IR-MDI.01",
+    "type_prefix": "IF",
+    "text": "The machine-detector interface at the interaction region shall define the mechanical envelope, vacuum, backgrounds, and beam-protection boundaries shared between the accelerator and the detector.",
+    "wbs": "6.03.01",
+    "status": "In Process",
+    "doc_refs": [],
+    "tbd": false,
+    "parent_hint": "G-GBL-IR.01",
+    "source": "EIC Requirements DB (golden)",
+    "last_updated": "",
+    "data_quality_flags": []
+  },
+  {
+    "id": "V-MOTT-001",
+    "type_prefix": "V",
+    "text": "Mott polarimeter measurement of the electron-beam polarization at the injector (Test).",
+    "wbs": "6.01.09",
+    "status": "Planned",
+    "doc_refs": [],
+    "tbd": false,
+    "parent_hint": "F-EIS-GUN.01",
+    "source": "EIC Requirements DB (golden)",
+    "last_updated": "",
+    "data_quality_flags": []
+  },
+  {
+    "id": "V-FRINGE-001",
+    "type_prefix": "V",
+    "text": "Hall-probe field map of the interaction-region magnet to confirm the fringe-field limit (Test).",
+    "wbs": "6.04.03",
+    "status": "Planned",
+    "doc_refs": [],
+    "tbd": false,
+    "parent_hint": "P-ESR-MAG-TD:273.01.01",
+    "source": "EIC Requirements DB (golden)",
+    "last_updated": "",
+    "data_quality_flags": []
+  },
+  {
+    "id": "V-LUMI-001",
+    "type_prefix": "V",
+    "text": "Luminosity-monitor and zero-degree-calorimeter analysis to confirm the delivered luminosity (Analysis).",
+    "wbs": "6.02.09",
+    "status": "Planned",
+    "doc_refs": [],
+    "tbd": false,
+    "parent_hint": "G-GBL-LUMI.01",
+    "source": "EIC Requirements DB (golden)",
+    "last_updated": "",
+    "data_quality_flags": []
+  }
+]

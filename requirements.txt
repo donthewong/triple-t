@@ -1,0 +1,17 @@
+# Core pipeline
+requests>=2.31
+beautifulsoup4>=4.12
+networkx>=3.0
+pandas>=2.0
+
+# LLM (Claude)
+anthropic>=0.45
+python-dotenv>=1.0
+
+# Frontend / visualization
+streamlit>=1.30
+pyvis>=0.3.2
+
+# Doc generators (scripts/build_slide.py, scripts/build_summary.py only)
+python-pptx>=0.6.21
+reportlab>=3.6

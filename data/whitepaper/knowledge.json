@@ -1,0 +1,191 @@
+{
+  "_about": "Curated knowledge base distilled from 'White Paper on the Electron-Ion Collider in Preparation for the NSAC Long Range Plan' (EIC User Group, Jan 2023). This is the grounding corpus for the Theory Agent: physics thrusts (what we WANT to build and why), the capabilities each needs, and the instrumentation/materials/limitations reality of implementing them. Each thrust maps to the mission-goal IDs in data/golden/mission_goals.json so the Theory Agent and the Verifiable Agent can talk about the same nodes.",
+  "thrusts": [
+    {
+      "id": "spin",
+      "name": "Origin of Nucleon Spin",
+      "section": "White Paper §2.1",
+      "physics_question": "How does the proton's spin-1/2 emerge from the helicities and orbital angular momenta of quarks and gluons? Quark helicity ΔΣ explains only ~35% and gluon helicity ΔG ~20% with large errors; the rest hides in orbital angular momentum and the unmeasured small-x region (x < 0.005).",
+      "mission_goals": ["MG-POL"],
+      "subsystems": ["EIS-GUN", "HSR-POL", "ESR-POL"],
+      "keywords": ["polarization", "polarized", "spin", "helicity", "siberian snake", "A_LL", "double-spin", "sivers", "transversity"],
+      "required_capabilities": [
+        "Highly polarized electron beams (~70%) and polarized proton/light-ion beams (~70%)",
+        "Wide reach in Bjorken-x and Q^2, especially access to small x where Δg is unconstrained",
+        "Per-bunch polarimetry of BOTH longitudinal and transverse components to <=1% precision"
+      ],
+      "observables": ["Double-spin asymmetry A_LL in inclusive & semi-inclusive DIS", "Sivers and transversity TMDs via SIDIS", "g1 structure function"],
+      "implementation": {
+        "instrumentation": [
+          "Polarized electron source: laser-driven photocathode gun (Mott polarimeters at the source)",
+          "Electron polarimetry: Compton polarimeters in the Electron Storage Ring (counting mode) and Rapid Cycling Synchrotron (integrating mode)",
+          "Hadron polarimetry: polarized atomic hydrogen-jet (Hjet, absolute) + carbon-ribbon (pC, relative, high rate)",
+          "Polarization preservation through acceleration: Siberian snakes and spin rotators"
+        ],
+        "materials": ["GaAs-type photocathode for the polarized gun", "Synthetic-diamond strip detectors for the Compton electron arm (radiation-hard, 10 ns bunch resolution)"],
+        "limitations": [
+          "EIC hadron beam current is >10x RHIC; carbon-ribbon pC targets break after a few seconds, so an alternative relative-polarimeter target is an open R&D item",
+          "3He absolute polarimetry can't resolve pd/npp breakup states by recoil alone — needs fragment tagging",
+          "Small-x helicity ( x < 0.005 ) is unreachable even at EIC; relies on novel small-x evolution equations to extrapolate"
+        ]
+      },
+      "references": ["EIC Yellow Report (Abdul Khalek et al., Nucl.Phys.A 1026, arXiv:2103.05419)", "Kovchegov, Pitonyak, Sievert, helicity evolution at small-x, arXiv:1511.06737"]
+    },
+    {
+      "id": "mass",
+      "name": "Origin of Nucleon Mass",
+      "section": "White Paper §2.2",
+      "physics_question": "Where does the proton mass come from, given the Higgs mechanism accounts for almost none of it? The bulk is QCD quark/gluon energy and the trace anomaly. Probed through near-threshold heavy-quarkonium (J/ψ, Υ) photoproduction and pion/kaon structure.",
+      "mission_goals": ["MG-ECM"],
+      "subsystems": ["ESR-RF", "HSR-RF"],
+      "keywords": ["mass", "trace anomaly", "j/psi", "upsilon", "quarkonium", "threshold", "pion", "kaon", "center-of-mass", "energy", "sullivan"],
+      "required_capabilities": [
+        "Variable center-of-mass energy ~20-140 GeV to reach J/ψ and the heavier Υ near threshold",
+        "Exclusive detection of the scattered electron + produced meson + recoil proton",
+        "Q^2 reach to ~30 (GeV/c)^2 for pion/kaon form-factor measurements"
+      ],
+      "observables": ["Q^2 dependence of threshold J/ψ and Υ photoproduction (2-gluon / trace-anomaly)", "Pion & kaon form factors via the Sullivan process", "Meson structure functions"],
+      "implementation": {
+        "instrumentation": ["SRF accelerating cavities for the energy range", "Backward EM calorimetry (PbWO4) to tag the scattered electron at the highest energies", "Far-forward tagging for the Sullivan process (near-100% tagging fraction, vs. HERA)"],
+        "materials": ["PbWO4 crystals (EEMC, 2%/√E⊕1% resolution) for precise scattered-electron energy"],
+        "limitations": ["Υ production has a tiny cross-section — needs high luminosity and long running", "Cleanly linking threshold data to the trace anomaly requires sophisticated QCD analysis and enough statistics to constrain it"]
+      },
+      "references": ["Aguilar et al., Pion and Kaon Structure at the EIC, Eur.Phys.J.A 55 (2019) 190, arXiv:1907.08218", "EIC Yellow Report (arXiv:2103.05419)"]
+    },
+    {
+      "id": "imaging",
+      "name": "3D Tomography of Nucleons & Nuclei (GPDs / TMDs)",
+      "section": "White Paper §2.3",
+      "physics_question": "Where are quarks and gluons located in transverse position (GPDs, via DVCS/DVMP) and how do they move in transverse momentum (TMDs, via SIDIS)? This is the 'tomography' / high-resolution multidimensional imaging that is the EIC's flagship deliverable.",
+      "mission_goals": ["MG-ACCEPT", "MG-LUMI"],
+      "subsystems": ["FF-B0", "FF-RP", "FF-ZDC", "IR-MDI", "ESR-DIAG"],
+      "keywords": ["imaging", "tomography", "gpd", "tmd", "dvcs", "exclusive", "diffractive", "acceptance", "far-forward", "roman pot", "impact parameter", "luminosity"],
+      "required_capabilities": [
+        "Hermetic 4π detector covering -4 < η < 4 to fully reconstruct exclusive final states",
+        "Far-forward detection (Roman Pots, B0 spectrometer, Off-Momentum Detectors, ZDC) to tag the intact recoil proton / nuclear breakup",
+        "High luminosity (1e33-1e34) for the multi-dimensional binning these images need",
+        "Polarized beams to access spin-orbit correlations (Sivers)"
+      ],
+      "observables": ["Deeply Virtual Compton Scattering (DVCS) & Deeply Virtual Meson Production (DVMP) for GPDs", "Semi-inclusive DIS with identified hadrons/jets for TMDs", "Exclusive cross-sections vs. momentum transfer t (Fourier → transverse position to ~0.1 fm)"],
+      "implementation": {
+        "instrumentation": [
+          "B0 spectrometer (silicon tracker + EM calorimetry, 5.5-20 mrad)",
+          "Roman Pots (AC-LGAD planes, rigidity 60-95%) and Off-Momentum Detectors (45-65%)",
+          "Zero-Degree Calorimeter (ALICE FoCal-style: PbWO4 + W/Si + Pb/Si + Pb/Sci) for photons & neutrons",
+          "Silicon vertex/tracking (MAPS / ITS3, 65 nm, 10 µm pitch, 0.05% X/X0)"
+        ],
+        "materials": ["AC-coupled LGAD timing sensors (25 ps, B-field insensitive) for Roman Pots & TOF", "MAPS / ITS3 stitched wafer-scale CMOS silicon, thinned <50 µm and bent around the beam pipe"],
+        "limitations": [
+          "Far-forward momentum reconstruction is dominated by hadron-beam angular divergence, not detector pixel size — it is the limiting factor",
+          "Roman-pot acceptance near beam rigidity depends on the beam optics; a 'secondary focus' (IR8) is needed to detect fragments with rigidity close to the beam",
+          "Distinguishing coherent vs. incoherent nuclear scattering demands excellent forward acceptance — essential for the physics interpretation"
+        ]
+      },
+      "references": ["Aschenauer, Fazio, Kumericki, Mueller DVCS at a high-lumi EIC, arXiv:1304.0077", "EIC Yellow Report (arXiv:2103.05419)"]
+    },
+    {
+      "id": "saturation",
+      "name": "Gluon Saturation & the Nucleus as a QCD Laboratory",
+      "section": "White Paper §2.4",
+      "physics_question": "Does the gluon density saturate at small x (the Color Glass Condensate / saturation scale Qs)? The nucleus amplifies this (Qs^2 ∝ A^1/3). Also: hadronization and parton energy loss in cold nuclear matter.",
+      "mission_goals": ["MG-ECM", "MG-ACCEPT"],
+      "subsystems": ["HSR-ION", "FF-ZDC", "IR-MDI"],
+      "keywords": ["saturation", "gluon", "color glass condensate", "cgc", "small-x", "nuclear", "ion", "diffraction", "shadowing", "eA", "di-hadron", "hadronization"],
+      "required_capabilities": [
+        "Ion beams from deuterons to heavy nuclei (Au, Pb, U) so A can be varied",
+        "e+A and e+p in the same facility to control systematic uncertainties",
+        "Reach to low x (the gluon-dominated, saturated regime)",
+        "Forward instrumentation for diffractive rapidity-gap events (saturation predicts >20% diffractive)"
+      ],
+      "observables": ["F2 and FL structure functions (saturation-sensitive day-one)", "Suppression of di-hadron azimuthal correlations C(Δφ) in e+A vs e+p", "Coherent diffraction ∝ g(x,Q^2)^2 — first unambiguous saturation evidence"],
+      "implementation": {
+        "instrumentation": ["Heavy-ion injector chain & cooling", "Large-acceptance hadron-endcap calorimetry (W/SciFi FEMC, 10%/√E⊕2%)", "Far-forward neutron/fragment detection (ZDC) for nuclear breakup"],
+        "materials": ["Tungsten-powder / scintillating-fiber (W/SciFi) for the compact forward EM calorimeter", "Steel-tungsten-scintillator longitudinally-separated forward HCal (LFHCAL)"],
+        "limitations": ["nPDFs are poorly constrained at small x (LHC data had little impact)", "Tagging nuclear breakup fragments up to A~250 needs the far-forward secondary focus and boosted nuclear lifetimes"]
+      },
+      "references": ["Color Glass Condensate reviews (Iancu, Venugopalan, arXiv:hep-ph/0303204)", "STAR evidence for nonlinear gluon effects, arXiv:2111.10396"]
+    },
+    {
+      "id": "electroweak",
+      "name": "Electroweak & Beyond-Standard-Model Physics",
+      "section": "White Paper §2.5",
+      "physics_question": "Can parity-violating DIS at the EIC measure the running of the weak mixing angle sin^2θ_W below the Z pole, and search for dark photons, charged-lepton-flavor violation, and SMEFT operators complementary to the LHC?",
+      "mission_goals": ["MG-LUMI", "MG-POL"],
+      "subsystems": ["ESR-POL", "DET-PID"],
+      "keywords": ["electroweak", "bsm", "parity", "weak mixing angle", "dark photon", "lepton flavor", "smeft", "tau", "charged current"],
+      "required_capabilities": [
+        "High luminosity and wide Q^2 for precision parity-violating asymmetries",
+        "Highly polarized lepton beams (the asymmetry depends on beam polarization)",
+        "Particle ID good enough to tag charm jets (strangeness) and τ (CLFV channel e→τ)"
+      ],
+      "observables": ["Q^2 dependence of sin^2θ_W via parity-violating eD asymmetry", "Dark-photon dilepton resonance search", "e→τ charged-lepton-flavor violation via leptoquarks"],
+      "implementation": {
+        "instrumentation": ["Per-bunch electron polarimetry (1%)", "Charm-jet tagging via the PID + vertexing system", "Hermetic calorimetry for charged-current (missing-energy) reconstruction"],
+        "materials": ["dRICH (aerogel + C2F6 gas) for π/K/p separation up to 60 GeV/c in the hadron endcap"],
+        "limitations": ["BSM signals are tiny — systematic control of polarization and luminosity dominates", "Charge-symmetry-violation and sea-quark assumptions limit how precisely θ_W can be extracted; needs lattice-QCD input"]
+      },
+      "references": ["Boughezal et al., Neutral-current EW & SMEFT at the EIC, arXiv:2204.07557", "Snowmass: EIC for High Energy Physics, arXiv:2203.13199"]
+    },
+    {
+      "id": "detector_radhard",
+      "name": "Detector Technology, Radiation & Advanced Computing",
+      "section": "White Paper §4 & §5",
+      "physics_question": "How do we build a detector that survives the EIC environment for decades and reads out / calibrates itself in near real time? Covers radiation tolerance, streaming readout, and AI-assisted design.",
+      "mission_goals": ["MG-RAD", "MG-ACCEPT"],
+      "subsystems": ["DET-ECAL", "DET-TRK", "DET-DAQ"],
+      "keywords": ["radiation", "dose", "tolerance", "lifetime", "electronics", "calorimeter", "streaming", "ai", "background", "synchrotron", "occupancy"],
+      "required_capabilities": [
+        "Radiation tolerance of inner detectors and electronics over the facility lifetime",
+        "Low material budget (early conversions degrade EM-calorimeter reconstruction)",
+        "Streaming readout + AI calibration to handle the data volume"
+      ],
+      "observables": ["Integrated/relative luminosity via bremsstrahlung (direct photon detector, pair spectrometer, low-Q2 taggers)", "Machine-background occupancy from synchrotron radiation & beam-gas"],
+      "implementation": {
+        "instrumentation": ["SiPM-read calorimeters (PbWO4, SciGlass, W/SciFi)", "MAPS/MPGD low-mass tracking", "AC-LGAD timing layers (25 ps) for 4D tracking & background rejection", "Streaming DAQ with AI4EIC calibration/alignment"],
+        "materials": ["SciGlass (cost-effective PbWO4 alternative)", "AstroPix monolithic silicon for the imaging-calorimeter option", "Radiation-hard MCP-PMTs / SiPMs for photosensors"],
+        "limitations": ["EIC subsystems have only MODERATE radiation-hardness needs vs. LHC, but components near the beamline still see high occupancy and need tolerance", "PbWO4 light yield and SiPM radiation damage must be managed over the lifetime"]
+      },
+      "references": ["EIC Yellow Report (arXiv:2103.05419)", "Cisbani et al., AI-optimized dual-radiator RICH, JINST 15 (2020) P05009, arXiv:1911.05797", "Boehnlein et al., Machine learning in nuclear physics, arXiv:2112.02309"]
+    }
+  ],
+  "implementation_manual": {
+    "_about": "Cross-cutting 'are we following our manuals?' reference — the baseline EIC/EPIC instrumentation choices and their quantitative specs, so the Theory Agent can check a requirement against how the facility is actually meant to be built.",
+    "polarimetry": {"manual": "EPIC / Yellow Report §4.3-4.4", "facts": ["Electron: Compton (ESR counting, RCS integrating) + Mott at source", "Hadron: Hjet (absolute) + pC (relative)", "Target precision <=1% per bunch, both longitudinal & transverse"]},
+    "tracking": {"manual": "EPIC §4.2.1", "facts": ["MAPS / ITS3 65 nm CMOS, 10 µm pitch, vertex layer 0.05% X/X0", "MPGD (Micromegas, µRWELL) at larger radius", "|η| < 3.5 coverage"]},
+    "pid": {"manual": "EPIC §4.2.2", "facts": ["dRICH (aerogel + C2F6) π/K to ~60 GeV/c in hadron endcap", "hpDIRC π/K to ~6 GeV/c barrel", "mRICH (aerogel) 3-9 GeV/c electron endcap", "AC-LGAD TOF 25 ps, B-field insensitive"]},
+    "calorimetry": {"manual": "EPIC §4.2.3", "facts": ["EEMC PbWO4 2%/√E⊕1% (electron endcap)", "Barrel SciGlass 2.5%/√E⊕1.6% (or AstroPix imaging)", "FEMC W/SciFi 10%/√E⊕2% (hadron endcap)", "HCal: sPHENIX steel-scint barrel + LFHCAL steel-W-scint forward"]},
+    "far_forward": {"manual": "EPIC §4.2.4", "facts": ["B0 (5.5-20 mrad), Off-Momentum (rigidity 45-65%), Roman Pots (60-95%), ZDC (0-4 mrad)", "Secondary focus (IR8) needed to reach rigidity close to the beam"]},
+    "accelerator": {"manual": "White Paper §5.1", "facts": ["SRF cavities; crab-crossing RF cavities (only KEKB before; HL-LHC R&D)", "Hadron beam cooling via Energy-Recovery Linac (ERL)", "Polarized sources, Siberian snakes; ≥2 interaction regions"]}
+  },
+  "cross_facility": {
+    "_about": "EXTERNAL TRACEABILITY. A requirement with no verification artifact inside the EIC database is not necessarily un-traceable: most EIC subsystems inherit philosophy and data from sibling accelerators. The EIC is literally built in the RHIC tunnel and reuses the hadron ring; its magnets echo NSLS-II ring quality; its IR/fringe-field and crab-crossing challenges were solved at the LHC; it is the successor to the only previous ep collider, HERA. These are 'global source + accelerator-architecture' references the Theory Agent cites as external evidence/precedent — similar philosophy, cross-referenceable data, not identical.",
+    "facilities": [
+      {"id": "RHIC", "name": "Relativistic Heavy Ion Collider (BNL)", "relevance": "EIC reuses the RHIC tunnel and hadron storage ring; precedent for polarized-proton operation, Siberian snakes, Hjet + pC polarimetry, IR magnet field maps, beam-beam and heavy-ion injection."},
+      {"id": "LHC", "name": "Large Hadron Collider (CERN)", "relevance": "Precedent for superconducting IR (triplet) magnets and external fringe-field management, crab cavities (HL-LHC), beam-induced backgrounds, and machine protection at high stored energy."},
+      {"id": "NSLS-II", "name": "NSLS-II light source (BNL)", "relevance": "Precedent for electron storage-ring magnet field quality / multipole tolerances, insertion-device fringe fields, sub-micron orbit stability, and low-emittance lattice operation."},
+      {"id": "HERA", "name": "HERA ep collider (DESY)", "relevance": "The only previous electron-proton collider: precedent for polarized leptons (Sokolov-Ternov), IR backgrounds, diffractive physics, and the forward/backward detector convention EPIC adopts."},
+      {"id": "CEBAF", "name": "CEBAF 12 GeV (Jefferson Lab)", "relevance": "Precedent for the polarized photocathode electron gun, Compton/Mott polarimetry, SRF cavities, and energy-recovery-linac (ERL) R&D used for hadron cooling."},
+      {"id": "KEKB", "name": "KEKB / SuperKEKB (KEK)", "relevance": "First demonstration of crab crossing; precedent for very-high-current e+e- storage-ring operation, feedback and beam dynamics."}
+    ],
+    "by_subsystem": {
+      "ESR-MAG": ["NSLS-II ring-magnet field maps and multipole/field-quality tolerances", "RHIC interaction-region magnet fringe-field measurements", "LHC triplet external fringe-field shielding studies"],
+      "HSR-MAG": ["RHIC arc & IR magnet field data (same tunnel/ring lineage)", "LHC superconducting magnet field quality"],
+      "ESR-RF": ["CEBAF and RHIC/LHC SRF cavity operating experience"],
+      "HSR-RF": ["RHIC RF and bunched-beam stochastic cooling", "HL-LHC crab-cavity R&D"],
+      "EIS-GUN": ["CEBAF polarized photocathode gun", "SLAC polarized electron source"],
+      "ESR-POL": ["HERA polarized-lepton operation (Sokolov-Ternov)", "CEBAF Compton & Mott polarimetry"],
+      "HSR-POL": ["RHIC polarized-proton program: Siberian snakes, spin rotators, Hjet + pC polarimetry"],
+      "ESR-VAC": ["NSLS-II and RHIC vacuum / beam-gas background data"],
+      "ESR-DIAG": ["RHIC and NSLS-II turn-by-turn beam-position-monitor systems"],
+      "IR-MDI": ["HERA and LHC machine-detector-interface experience", "RHIC interaction-region layout"],
+      "FF": ["RHIC zero-degree calorimeters and forward detectors", "LHC forward/Roman-pot systems (TOTEM/ATLAS-ALFA)"]
+    }
+  },
+  "references": [
+    {"tag": "Yellow Report", "cite": "R. Abdul Khalek et al., Science Requirements and Detector Concepts for the EIC: EIC Yellow Report, Nucl. Phys. A 1026 (2022) 122447", "arxiv": "2103.05419"},
+    {"tag": "2012 White Paper", "cite": "A. Accardi et al., Electron Ion Collider: The Next QCD Frontier, Eur. Phys. J. A 52 (2016) 268", "arxiv": "1212.1701"},
+    {"tag": "NAS 2018", "cite": "National Academies, An Assessment of U.S.-Based Electron-Ion Collider Science (2018)", "doi": "10.17226/25171"},
+    {"tag": "Snowmass EIC", "cite": "R. Abdul Khalek et al., Snowmass 2021: Electron Ion Collider for High Energy Physics", "arxiv": "2203.13199"},
+    {"tag": "AI dRICH", "cite": "E. Cisbani et al., AI-optimized detector design for the EIC: the dual-radiator RICH case, JINST 15 (2020) P05009", "arxiv": "1911.05797"}
+  ]
+}

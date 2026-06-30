@@ -1,0 +1,17 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Generated pipeline artifacts (regenerate with `python -m src.pipeline`)
+data/output/
+
+# pyvis writes its bundled JS/CSS here when rendering a graph
+lib/
+
+# Streamlit
+.streamlit/

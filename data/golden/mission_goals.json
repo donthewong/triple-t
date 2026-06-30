@@ -1,0 +1,67 @@
+[
+  {
+    "id": "MG-POL",
+    "type_prefix": "MG",
+    "text": "The EIC shall provide highly polarized electron and hadron beams with polarization of at least 70% to enable spin-structure measurements.",
+    "wbs": "6",
+    "status": "Baseline",
+    "doc_refs": [],
+    "tbd": false,
+    "parent_hint": "",
+    "source": "NAS Report / EIC Yellow Report",
+    "last_updated": "",
+    "data_quality_flags": []
+  },
+  {
+    "id": "MG-LUMI",
+    "type_prefix": "MG",
+    "text": "The EIC shall provide high luminosity in the range 1e33 to 1e34 cm^-2 s^-1 to enable precision measurements.",
+    "wbs": "6",
+    "status": "Baseline",
+    "doc_refs": [],
+    "tbd": false,
+    "parent_hint": "",
+    "source": "NAS Report / EIC Yellow Report",
+    "last_updated": "",
+    "data_quality_flags": []
+  },
+  {
+    "id": "MG-ECM",
+    "type_prefix": "MG",
+    "text": "The EIC shall provide a variable center-of-mass energy in the range 20 to 140 GeV for electron-proton collisions.",
+    "wbs": "6",
+    "status": "Baseline",
+    "doc_refs": [],
+    "tbd": false,
+    "parent_hint": "",
+    "source": "NAS Report / EIC Yellow Report",
+    "last_updated": "",
+    "data_quality_flags": []
+  },
+  {
+    "id": "MG-ACCEPT",
+    "type_prefix": "MG",
+    "text": "The EIC shall provide large-acceptance detection including far-forward and far-backward particle detection integrated with the interaction region.",
+    "wbs": "6",
+    "status": "Baseline",
+    "doc_refs": [],
+    "tbd": false,
+    "parent_hint": "",
+    "source": "NAS Report / EIC Yellow Report",
+    "last_updated": "",
+    "data_quality_flags": []
+  },
+  {
+    "id": "MG-RAD",
+    "type_prefix": "MG",
+    "text": "The EIC shall keep the radiation dose to detector electronics within qualified tolerances over the facility lifetime.",
+    "wbs": "6",
+    "status": "Baseline",
+    "doc_refs": [],
+    "tbd": false,
+    "parent_hint": "",
+    "source": "NAS Report / EIC Yellow Report",
+    "last_updated": "",
+    "data_quality_flags": []
+  }
+]
